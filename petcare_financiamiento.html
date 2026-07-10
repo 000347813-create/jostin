@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetCare Connect — Estructura de Inversión y Financiamiento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EAE3D2;
+    --card:#F6F1E4;
+    --ink:#1E2A22;
+    --ink-soft:#4A5750;
+    --gold:#A8752E;
+    --gold-deep:#8A5D22;
+    --teal:#2F5F58;
+    --teal-deep:#1F433D;
+    --rust:#8B3A2B;
+    --rust-deep:#6E2C20;
+    --line:#C9BFA6;
+    --line-soft:#DAD2BC;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px 100px;}
+
+  /* ---------- HEADER ---------- */
+  header.hero{
+    padding:56px 28px 40px;
+    border-bottom:3px double var(--ink);
+    margin-bottom:48px;
+  }
+  .hero-inner{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:12px;
+    color:var(--gold-deep);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow .stamp{
+    width:22px;height:22px;border-radius:50%;
+    border:1.5px solid var(--gold-deep);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:12px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(34px,5vw,54px);
+    line-height:1.02;
+    margin:0 0 10px;
+    letter-spacing:-.01em;
+  }
+  .subtitle{
+    font-size:16px;
+    color:var(--ink-soft);
+    max-width:520px;
+  }
+  .hero-figure{
+    text-align:right;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .hero-figure .amt{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:44px;
+    color:var(--teal-deep);
+  }
+  .hero-figure .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);}
+
+  section{margin-bottom:64px;}
+  .section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;}
+  .section-num{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold-deep);
+    border:1px solid var(--gold-deep);border-radius:3px;padding:2px 7px;
+  }
+  h2{
+    font-family:'Fraunces',serif;font-weight:600;font-size:26px;margin:0;letter-spacing:-.01em;
+  }
+  h3{font-family:'Fraunces',serif;font-weight:500;font-size:18px;margin:0 0 8px;}
+  p{color:var(--ink-soft);margin:0 0 14px;}
+  .lede{font-size:16px;color:var(--ink);max-width:760px;}
+
+  /* ---------- BALANCE DIAGRAM ---------- */
+  .balance-frame{
+    border:1.5px solid var(--ink);
+    background:var(--card);
+    position:relative;
+  }
+  .balance-title{
+    text-align:center;background:var(--gold);color:#fff;
+    font-family:'Fraunda',serif;font-family:'Fraunces',serif;font-weight:600;
+    padding:12px;letter-spacing:.03em;font-size:15px;text-transform:uppercase;
+  }
+  .balance-grid{
+    display:grid;grid-template-columns:1fr 1fr;
+  }
+  .balance-grid > div{padding:22px 24px;border-top:1px solid var(--line);}
+  .b-side-label{
+    font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--ink-soft);margin-bottom:6px;display:block;
+  }
+  .b-row-left{border-right:1px solid var(--ink);background:rgba(47,95,88,.06);}
+  .b-row-right{background:rgba(139,58,43,.05);}
+  .b-cell-title{font-family:'Fraunces',serif;font-weight:600;font-size:17px;margin-bottom:4px;}
+  .b-cell-amt{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--teal-deep);}
+  .b-row-right .b-cell-amt{color:var(--rust-deep);}
+  .stack-item{padding:10px 0;border-bottom:1px dashed var(--line);}
+  .stack-item:last-child{border-bottom:none;}
+  .stack-item .b-cell-amt{font-size:19px;}
+  .balance-foot{
+    display:grid;grid-template-columns:1fr 1fr;
+    border-top:2px solid var(--ink);
+    font-family:'JetBrains Mono',monospace;font-weight:700;
+  }
+  .balance-foot > div{padding:14px 24px;font-size:15px;}
+  .balance-foot .b-row-left{background:rgba(47,95,88,.12);}
+  .balance-foot .b-row-right{background:rgba(139,58,43,.1);}
+  .balance-axis{
+    display:grid;grid-template-columns:1fr 1fr;
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--ink-soft);text-align:center;padding:14px 10px;border-top:1px solid var(--ink);
+  }
+  .balance-axis span{border-top:2px solid var(--ink);padding-top:8px;margin:0 30px;}
+
+  /* ---------- TABLES ---------- */
+  table.data{
+    width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 4px;
+  }
+  table.data th{
+    text-align:left;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;
+    letter-spacing:.06em;color:var(--ink-soft);border-bottom:1.5px solid var(--ink);padding:6px 8px;
+  }
+  table.data td{padding:7px 8px;border-bottom:1px solid var(--line-soft);}
+  table.data td.num{font-family:'JetBrains Mono',monospace;text-align:right;}
+  table.data tr.total td{font-weight:700;border-top:1.5px solid var(--ink);border-bottom:none;}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  @media(max-width:720px){.two-col{grid-template-columns:1fr;} .balance-grid{grid-template-columns:1fr;} .b-row-left{border-right:none;border-bottom:1px solid var(--ink);}}
+
+  .card{background:var(--card);border:1px solid var(--line);padding:22px 24px;}
+
+  /* ---------- CALLOUT ---------- */
+  .callout{
+    border-left:3px solid var(--gold-deep);
+    background:var(--card);
+    padding:16px 20px;
+    font-size:14.5px;
+  }
+  .callout b{color:var(--ink);}
+
+  /* pill tag */
+  .tag{
+    display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;
+    text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:2px;
+    background:var(--teal-deep);color:#fff;margin-right:6px;
+  }
+  .tag.rust{background:var(--rust-deep);}
+  .tag.gold{background:var(--gold-deep);}
+
+  .script-block{
+    background:var(--ink);color:var(--paper);padding:26px 28px;border-radius:2px;
+  }
+  .script-block h3{color:#fff;}
+  .script-block p{color:#D8D2C0;}
+  .script-block .line{margin-bottom:16px;}
+  .script-block .cue{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);display:block;margin-bottom:4px;}
+
+  .equity-bar{height:16px;width:100%;display:flex;border-radius:2px;overflow:hidden;margin:14px 0 8px;border:1px solid var(--ink);}
+  .equity-bar div{height:100%;}
+  .equity-legend{display:flex;gap:18px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11.5px;}
+  .equity-legend span{display:inline-flex;align-items:center;gap:6px;}
+  .equity-legend i{width:10px;height:10px;display:inline-block;border-radius:2px;}
+
+  footer{
+    text-align:center;padding:30px 20px;color:var(--ink-soft);font-size:12.5px;
+    font-family:'JetBrains Mono',monospace;border-top:1px solid var(--line);
+  }
+
+  .src{font-size:11px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow"><span class="stamp">🐾</span> PetCare Connect · Simulación Financiera</div>
+      <h1>Estructura de Inversión<br>y Financiamiento</h1>
+      <p class="subtitle">Balance general en el Momento Cero: qué necesitamos, quién lo financia, y qué le corresponde a cada aportante.</p>
+    </div>
+    <div class="hero-figure">
+      <div class="amt">S/ 35,000</div>
+      <div class="lbl">Inversión total requerida</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 1. EL CUADRO -->
+  <section id="balance">
+    <div class="section-head"><span class="section-num">01</span><h2>El balance general de la idea de negocio</h2></div>
+    <p class="lede">Aplicamos la lógica del cuadro: a la izquierda, las decisiones de <b>inversión</b> (en qué se usa el dinero); a la derecha, las decisiones de <b>financiamiento</b> (de dónde sale el dinero). Ambos lados sirven exactamente S/ 35,000 — ninguna decisión de inversión existe sin una fuente de financiamiento que la respalde.</p>
+
+    <div class="balance-frame">
+      <div class="balance-title">Balance General — PetCare Connect (Momento Cero)</div>
+      <div class="balance-grid">
+        <div class="b-row-left">
+          <span class="b-side-label">Activos corrientes</span>
+          <div class="b-cell-title">Capital de trabajo</div>
+          <div class="b-cell-amt">S/ 16,400</div>
+        </div>
+        <div class="b-row-right">
+          <span class="b-side-label">Pasivos (corto y largo plazo)</span>
+          <div class="stack-item">
+            <div class="b-cell-title">Pasivo corriente — financiamiento de terceros (corto plazo)</div>
+            <div class="b-cell-amt">S/ 16,400</div>
+          </div>
+          <div class="stack-item">
+            <div class="b-cell-title">Pasivo no corriente — financiamiento del profesor (largo plazo)</div>
+            <div class="b-cell-amt">S/ 8,600</div>
+          </div>
+        </div>
+        <div class="b-row-left">
+          <span class="b-side-label">Activos fijos</span>
+          <div class="b-cell-title">Constitución, marca, MVP y lanzamiento (intangibles)</div>
+          <div class="b-cell-amt">S/ 18,600</div>
+        </div>
+        <div class="b-row-right">
+          <span class="b-side-label">Patrimonio</span>
+          <div class="b-cell-title">Aporte de los fundadores</div>
+          <div class="b-cell-amt">S/ 10,000</div>
+        </div>
+      </div>
+      <div class="balance-foot">
+        <div class="b-row-left">Total activos&nbsp; S/ 35,000</div>
+        <div class="b-row-right">Total pasivo + patrimonio&nbsp; S/ 35,000</div>
+      </div>
+      <div class="balance-axis">
+        <span>Toma de decisiones de inversión</span>
+        <span>Toma de decisiones de financiamiento</span>
+      </div>
+    </div>
+
+    <p style="margin-top:18px;font-size:13.5px;">Nota sobre la clasificación: en un balance formal, el MVP, la marca y la constitución de empresa se registran como <b>activo fijo intangible</b> (se usan y amortizan durante varios años), mientras que el capital de trabajo cubre gastos corrientes de los primeros meses de operación — por eso califica como <b>activo corriente</b>.</p>
+  </section>
+
+  <!-- 2. DISTRIBUCION -->
+  <section id="distribucion">
+    <div class="section-head"><span class="section-num">02</span><h2>De dónde sale cada sol</h2></div>
+    <p class="lede">La regla de oro del financiamiento: los activos corrientes se cubren con pasivos corrientes, y los activos fijos se cubren con capital permanente — patrimonio y deuda de largo plazo. Así armamos la estructura:</p>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>¿En qué se usa el dinero? — Inversión</h3>
+        <table class="data">
+          <tr><th>Rubro</th><th>Tipo</th><th>Monto (S/)</th></tr>
+          <tr><td>Constitución de empresa (SAC + notaría)</td><td class="num">Fijo</td><td class="num">1,500</td></tr>
+          <tr><td>Registro de marca (Indecopi)</td><td class="num">Fijo</td><td class="num">600</td></tr>
+          <tr><td>Desarrollo del MVP (activo intangible)</td><td class="num">Fijo</td><td class="num">15,000</td></tr>
+          <tr><td>Campaña de lanzamiento</td><td class="num">Fijo</td><td class="num">1,500</td></tr>
+          <tr><td>Capital de trabajo (meses en rojo)</td><td class="num">Corriente</td><td class="num">16,400</td></tr>
+          <tr class="total"><td>Total inversión requerida</td><td></td><td class="num">35,000</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>¿Quién lo financia? — Fuentes</h3>
+        <table class="data">
+          <tr><th>Fuente</th><th>Plazo</th><th>Monto (S/)</th></tr>
+          <tr><td>Fintech de capital de trabajo (deuda de terceros)</td><td class="num">Corto</td><td class="num">16,400</td></tr>
+          <tr><td>Inversión del profesor (deuda/equity)</td><td class="num">Largo</td><td class="num">8,600</td></tr>
+          <tr><td>Aporte de los fundadores</td><td class="num">Patrimonio</td><td class="num">10,000</td></tr>
+          <tr class="total"><td>Total financiamiento</td><td></td><td class="num">35,000</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="equity-bar">
+      <div style="width:46.9%;background:var(--rust-deep);"></div>
+      <div style="width:24.5%;background:var(--gold-deep);"></div>
+      <div style="width:28.6%;background:var(--teal-deep);"></div>
+    </div>
+    <div class="equity-legend">
+      <span><i style="background:var(--rust-deep);"></i>Corto plazo (terceros) · 46.9%</span>
+      <span><i style="background:var(--gold-deep);"></i>Largo plazo (profesor) · 24.5%</span>
+      <span><i style="background:var(--teal-deep);"></i>Patrimonio (fundadores) · 28.6%</span>
+    </div>
+  </section>
+
+  <!-- 3. FINANCIAMIENTO CORTO PLAZO -->
+  <section id="corto-plazo">
+    <div class="section-head"><span class="section-num">03</span><h2>Financiamiento a corto plazo: por qué una fintech de capital de trabajo</h2></div>
+    <p class="lede">Para cubrir los S/ 16,400 de capital de trabajo, la opción de terceros que mejor encaja con una app en etapa temprana es una <b>línea de capital de trabajo con una fintech de crédito digital peruana</b>, en lugar de un préstamo bancario tradicional.</p>
+
+    <div class="two-col">
+      <div class="card">
+        <h3><span class="tag rust">Elegido</span>Línea fintech de capital de trabajo</h3>
+        <p>Plataformas como Prestamype se especializan en crédito digital rápido para mypes y startups: no exigen trámites complicados ni garantías tradicionales, y sus plazos de aprobación son cortos, lo que permite acceder a capital de trabajo justo cuando el negocio lo necesita. Este tipo de fintech de crédito digital ha crecido lo suficiente como para levantar financiamiento propio y escalar ese producto de deuda para mypes.</p>
+        <p style="font-size:13px;">Por qué conviene a PetCare Connect: no exige colateral inmobiliario (que una startup recién constituida no tiene), el desembolso es rápido y digital (coherente con nuestra propia propuesta de valor tecnológica), y es deuda pura — <b>no diluye equity</b>, dejando el patrimonio y el financiamiento de largo plazo enfocados en los activos fijos.</p>
+      </div>
+      <div class="card">
+        <h3>Alternativas evaluadas y descartadas</h3>
+        <p style="font-size:13.5px;"><b>Crédito bancario tradicional (capital de trabajo):</b> este tipo de crédito está pensado para financiar las operaciones diarias de una empresa y darle liquidez a su ciclo productivo, pero exige historial crediticio y garantías que una empresa recién constituida todavía no tiene.</p>
+        <p style="font-size:13.5px;"><b>Capital semilla no reembolsable (ProInnóvate / Startup Perú):</b> es una fuente real y valiosa para etapas tempranas, pero su convocatoria y desembolso toman meses — no calza con la necesidad inmediata de correr los primeros meses de operación.</p>
+        <p style="font-size:13.5px;"><b>Tarjeta de crédito empresarial:</b> descartada por tasas más altas y por no estar pensada para un monto de este tamaño como línea sostenida.</p>
+      </div>
+    </div>
+    <p class="src">Fuentes: Kambista — Las fintech más importantes en Perú · ComparaBancaPerú — Créditos para capital de trabajo PYMES 2026.</p>
+  </section>
+
+  <!-- 4. GUION SIMULACION -->
+  <section id="guion">
+    <div class="section-head"><span class="section-num">04</span><h2>Guion para la simulación con el profesor</h2></div>
+    <p class="lede">La idea de la simulación es mostrar, con el propio balance, por qué el monto que le pedimos al profesor es exactamente S/ 8,600 — ni un sol más, ni uno menos — y no los S/ 25,000 que aparecían en la primera versión del modelo.</p>
+
+    <div class="script-block">
+      <div class="line">
+        <span class="cue">Paso 1 — El principio</span>
+        <p>"Profesor, en finanzas hay una regla básica de calce: los activos de corto plazo se financian con pasivos de corto plazo, y los activos de largo plazo se financian con capital permanente — patrimonio más deuda de largo plazo. Vamos a mostrarle cómo aplicamos esa regla a PetCare Connect."</p>
+      </div>
+      <div class="line">
+        <span class="cue">Paso 2 — El lado de la inversión</span>
+        <p>"Necesitamos S/ 35,000 en total: S/ 16,400 son capital de trabajo para cubrir los primeros meses en rojo, y S/ 18,600 son activos fijos intangibles — la constitución de la empresa, la marca y, sobre todo, el desarrollo del MVP de la app."</p>
+      </div>
+      <div class="line">
+        <span class="cue">Paso 3 — Lo que ya está cubierto</span>
+        <p>"Los S/ 16,400 de capital de trabajo ya los cubrimos con una línea de corto plazo de una fintech de crédito digital — es deuda, no le pedimos equity a nadie por eso. Y nosotros, como fundadores, ya aportamos S/ 10,000 de patrimonio."</p>
+      </div>
+      <div class="line">
+        <span class="cue">Paso 4 — La brecha que queda</span>
+        <p>"Eso deja un espacio sin cubrir en los activos fijos: S/ 18,600 menos los S/ 10,000 de patrimonio son S/ 8,600. Esa diferencia — entre nuestro patrimonio y lo que ya conseguimos a corto plazo — es exactamente lo que le pedimos a usted como financiamiento de largo plazo."</p>
+      </div>
+      <div class="line">
+        <span class="cue">Paso 5 — El cierre</span>
+        <p>"Con su aporte, el balance calza perfectamente: cada activo tiene una fuente de financiamiento del plazo correcto, y usted entra financiando específicamente el activo más valioso y más durable del negocio — el MVP de la aplicación."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. RETORNO PROFESOR -->
+  <section id="retorno">
+    <div class="section-head"><span class="section-num">05</span><h2>Qué recibe el profesor a cambio</h2></div>
+    <p class="lede">El retorno tiene que ser proporcional al tamaño real de su aporte dentro de la estructura, no una copia del trato original pensado para S/ 25,000.</p>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>1. Participación societaria (equity)</h3>
+        <p style="font-size:13.5px;">La oferta original del modelo entregaba 15% de equity por S/ 25,000, lo que implica una valorización de la empresa de aproximadamente S/ 166,667 (25,000 ÷ 15%). Aplicando esa misma valorización a un aporte de S/ 8,600, la participación que le corresponde al profesor es:</p>
+        <div class="callout"><b>≈ 5.2% de equity</b> (8,600 ÷ 166,667), proporcional a un aporte que ahora es más pequeño y de menor riesgo que el original.</div>
+      </div>
+      <div class="card">
+        <h3>2. Retorno económico y horizonte</h3>
+        <p style="font-size:13.5px;">El modelo financiero de PetCare Connect proyecta, para el conjunto del proyecto:</p>
+        <table class="data">
+          <tr><td>VAN del proyecto (WACC 15% anual)</td><td class="num">S/ 26,679</td></tr>
+          <tr><td>TIR mensual</td><td class="num">6.7%</td></tr>
+          <tr><td>TIR anualizada</td><td class="num">117.7%</td></tr>
+          <tr><td>Punto de equilibrio operativo</td><td class="num">Mes 4</td></tr>
+          <tr><td>Payback de la inversión</td><td class="num">Mes 8</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:20px;">
+      <b>En palabras simples para el profesor:</b> a cambio de S/ 8,600, recibe aproximadamente 5.2% de la empresa. Ese porcentaje le da derecho a una parte proporcional de las utilidades futuras (dividendos) una vez que el negocio supera el punto de equilibrio en el mes 4, y a una ganancia de capital si la empresa se vende o levanta una ronda de inversión más adelante a una valorización mayor. Su exposición al riesgo es menor que en la oferta original, porque su dinero financia específicamente el activo más sólido y duradero del negocio — el MVP ya desarrollado — mientras que el capital de trabajo, más volátil por naturaleza, ya está cubierto por deuda de corto plazo.
+    </div>
+  </section>
+
+</div>
+
+<footer>PETCARE CONNECT — SIMULACIÓN DE FINANCIAMIENTO · PREPARADO PARA SUSTENTACIÓN ACADÉMICA</footer>
+
+</body>
+</html>
